@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" />
+    <title>QR Code Generator</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Manrope', 'Noto Sans', sans-serif;
+            background-image: url('qqr.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-input {
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: #1980e6;
+        }
+
+        .layout-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding-top: 80px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px 0;
+        }
+
+        .form-container h1 {
+            margin-bottom: 20px;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background-color: #1980e6;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .form-container button:hover {
+            background-color: #1463b0;
+        }
+
+        .cta a {
+            color: #1980e6;
+            text-decoration: none;
+        }
+
+        .cta a:hover {
+            text-decoration: underline;
+        }
+
+        .qr-animation {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout-container">
+        <div class="content">
+            <div class="form-container">
+                <h1 class="text-[#111418] text-2xl font-bold">Generate QR codes</h1>
+                <input id="username" placeholder="Username" class="form-input w-full p-4 rounded-xl bg-[#f0f2f4] mb-4" />
+                <input id="password" type="password" placeholder="Password" class="form-input w-full p-4 rounded-xl bg-[#f0f2f4] mb-4" />
+                <button onclick="generateQRCode()">Generate QR code</button>
+                <button onclick="saveQRCode()">Save QR code as Image</button>
+                <div id="qrcode" class="flex justify-center mt-4"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function generateQRCode() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if (username === "" || password === "") {
+                alert("Please fill in both Username and Password fields.");
+                return;
+            }
+
+            var qrcodeContainer = document.getElementById("qrcode");
+            qrcodeContainer.innerHTML = ""; // Clear any existing QR code
+
+            var qrcode = new QRCode(qrcodeContainer, {
+                text: "Username: " + username + " Password: " + password,
+                width: 128,
+                height: 128
+            });
+
+            // Add animation class
+            qrcodeContainer.classList.add('qr-animation');
+        }
+
+        function saveQRCode() {
+            var qrcodeContainer = document.getElementById("qrcode");
+            var qrCanvas = qrcodeContainer.getElementsByTagName("canvas")[0];
+
+            if (qrCanvas) {
+                var qrImage = qrCanvas.toDataURL("image/png");
+                var downloadLink = document.createElement("a");
+                downloadLink.href = qrImage;
+                downloadLink.download = "qr_code.png";
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+            } else {
+                alert("Please generate a QR code first.");
+            }
+        }
+    </script>
+</body>
+
+</html>
+------------------------------------------------------------------
